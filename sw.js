@@ -1,5 +1,5 @@
 // Service worker: instala la app, la abre sin conexión y recibe avisos.
-const APP = 'prc-app-v96', MEDIA = 'prc-media';
+const APP = 'prc-app-v97', MEDIA = 'prc-media';
 
 self.addEventListener('install', (e) => {
   self.skipWaiting();
