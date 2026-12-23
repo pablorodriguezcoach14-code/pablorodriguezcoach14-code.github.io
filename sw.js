@@ -1,5 +1,5 @@
 // Service worker: instala la app, la abre sin conexión y recibe avisos.
-const APP = 'prc-app-v81', MEDIA = 'prc-media';
+const APP = 'prc-app-v82', MEDIA = 'prc-media';
 
 self.addEventListener('install', (e) => {
   self.skipWaiting();
@@ -20,9 +20,9 @@ self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
-  // la página: primero la red (para tener siempre la última versión), si no hay, la guardada
+  // la página: primero la red, sin la copia del navegador (para tener siempre la última versión); si no hay red, la guardada
   if (req.mode === 'navigate') {
-    e.respondWith(fetch(req).then((r) => { const c = r.clone(); caches.open(APP).then((x) => x.put('/', c)); return r; }).catch(() => caches.match('/')));
+    e.respondWith(fetch(req, { cache: 'no-cache' }).then((r) => { const c = r.clone(); caches.open(APP).then((x) => x.put('/', c)); return r; }).catch(() => caches.match('/')));
     return;
   }
   // código y estilos con huella en el nombre: no cambian nunca
