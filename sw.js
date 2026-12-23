@@ -1,5 +1,5 @@
 // Service worker: instala la app, la abre sin conexión y recibe avisos.
-const APP = 'prc-app-v79', MEDIA = 'prc-media';
+const APP = 'prc-app-v80', MEDIA = 'prc-media';
 
 self.addEventListener('install', (e) => {
   self.skipWaiting();
@@ -40,7 +40,7 @@ self.addEventListener('push', (e) => {
   let d = {};
   try { d = e.data ? e.data.json() : {}; } catch { d = { body: e.data?.text() }; }
   e.waitUntil(self.registration.showNotification(d.title || 'PR Club', {
-    body: d.body || '', tag: d.tag, renotify: !!d.tag, icon: '/icono-512.png', badge: '/icono-180.png', data: { url: d.url || '/' },
+    body: d.body || '', tag: d.tag, renotify: !!d.tag, vibrate: d.tag === 'descanso' ? [300, 120, 300] : undefined, icon: '/icono-512.png', badge: '/icono-180.png', data: { url: d.url || '/' },
   }));
 });
 
